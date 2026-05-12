@@ -1,13 +1,11 @@
 import { useScrollAnimation, useStaggeredAnimation } from '../hooks/useScrollAnimation'
-import MaskedText from './MaskedText'
-import { COMPANY_NAMES } from '../constants/companyNames'
 
 const MinimalAboutSection = () => {
   const { ref: sectionRef, isVisible } = useScrollAnimation()
   const { ref: experienceRef, visibleItems: visibleExperience } = useStaggeredAnimation(4, 200)
   const experience = [
     {
-      company: COMPANY_NAMES.CURRENT_EMPLOYER,
+      company: 'CyberDesk GmbH',
       role: 'Senior Software Engineer',
       period: '2025 - Present',
       description: 'Germany-based cybersecurity startup focused on innovative security solutions',
@@ -57,8 +55,7 @@ const MinimalAboutSection = () => {
               About ArivLabs & Varun K Nair
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
-              ArivLabs is my professional entity. I'm currently a Senior Software Engineer at <MaskedText text="CyberDesk GmbH" className="inline" />
-              {' '}focused on cybersecurity and enterprise software development.
+              ArivLabs is my professional entity. I'm currently a Senior Software Engineer at CyberDesk GmbH focused on cybersecurity and enterprise software development.
             </p>
           </div>
 
@@ -95,7 +92,7 @@ const MinimalAboutSection = () => {
               <div className="bg-primary-50 rounded-lg p-6">
                 <h4 className="font-bold text-gray-900 mb-2">Current Status</h4>
                 <p className="text-gray-700">
-                  <strong>Primary Role:</strong> Senior Software Engineer at <MaskedText text="CyberDesk GmbH" className="inline" /><br />
+                  <strong>Primary Role:</strong> Senior Software Engineer at CyberDesk GmbH<br />
                   <strong>Professional Entity:</strong> ArivLabs<br />
                   <strong>Focus:</strong> Cybersecurity and Enterprise Software
                 </p>
@@ -119,11 +116,7 @@ const MinimalAboutSection = () => {
                       <span className="text-sm text-primary-600 font-medium">{exp.period}</span>
                     </div>
                     <h5 className="text-primary-600 font-semibold mb-2">
-                      {exp.company === COMPANY_NAMES.CURRENT_EMPLOYER ? (
-                        <MaskedText text={exp.company} className="inline" />
-                      ) : (
-                        exp.company
-                      )}
+                      {exp.company}
                     </h5>
                     <p className="text-gray-600 mb-3 text-sm">{exp.description}</p>
                     <div className="inline-block bg-primary-50 text-primary-700 px-3 py-1 rounded-full text-xs font-medium">
@@ -140,9 +133,8 @@ const MinimalAboutSection = () => {
             <div className="bg-gradient-to-r from-primary-50 to-accent-50 rounded-2xl p-12">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">About ArivLabs</h3>
               <p className="text-lg text-gray-700 leading-relaxed">
-                ArivLabs serves as the professional entity of Varun K Nair, a Senior Software Engineer 
-                specializing in cybersecurity and enterprise software development. Currently focused on his role at 
-                <MaskedText text="CyberDesk GmbH" className="inline" />, building innovative security solutions.
+                ArivLabs serves as the professional entity of Varun K Nair, a Senior Software Engineer
+                specializing in cybersecurity and enterprise software development. Currently focused on his role at CyberDesk GmbH, building innovative security solutions.
               </p>
             </div>
           </div>
